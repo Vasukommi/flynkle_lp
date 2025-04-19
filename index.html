@@ -2,55 +2,103 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Flynkle — Your AI OS</title>
-  <link rel="stylesheet" href="style.css" />
-  <script defer src="script.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Flynkle – Your Company’s AI Co‑Pilot</title>
+  <link rel="stylesheet" href="./css/style.css" />
 </head>
 <body>
 
-  <header class="navbar">
-    <img src="assets/logo.png" class="nav-logo" alt="Flynkle logo">
-    <a href="#waitlist" class="nav-btn">Join Waitlist</a>
+  <!-- SECTION 1: HERO -->
+  <header class="hero">
+    <div class="hero-top-bar">
+      <img src="./assets/flynkle_light_with_text.svg" alt="Flynkle Logo" class="logo" />
+      <button class="download-btn">Request Early Access</button>
+    </div>
+
+    <div class="hero-content">
+      <span class="hero-tag">Second Brain for Startups & SMBs</span>
+      <h1 class="hero-title">
+        Your Company’s<br><span>AI Co‑Pilot</span> Starts Here
+      </h1>
+
+      <div class="hero-center">
+        <img src="./assets/hero_main_ui_mockup.png" alt="Flynkle UI" class="hero-phone" />
+        <div class="floating-card card-left">
+          <p>Agent Deployed</p>
+          <img src="./assets/hero_card_agent_deployed.png" alt="Agent Card" />
+        </div>
+        <div class="floating-card card-right">
+          <p>Slack Synced</p>
+          <img src="./assets/hero_card_slack_synced.png" alt="Slack Card" />
+        </div>
+      </div>
+
+      <div class="hero-buttons">
+        <button class="secondary">Explore Features</button>
+        <button class="primary">Get Started</button>
+      </div>
+    </div>
   </header>
 
-  <section class="hero">
-    <video autoplay muted loop playsinline class="bg-video">
-      <source src="assets/hero.mp4" type="video/mp4">
-    </video>
-    <div class="overlay"></div>
-    <div class="hero-content">
-      <h1 class="animate">Your AI Operating System<br><span>for Business Growth</span></h1>
-      <a href="#waitlist" class="cta animate">Get Early Access</a>
+  <!-- SECTION 2: CUSTOM MODULES -->
+  <section class="custom-section">
+    <div class="custom-content">
+      <div class="text-block">
+        <h2>Specialized AI Agents <span>on Demand</span></h2>
+        <p>
+          Flynkle lets you deploy role-specific AI agents that automate core business
+          tasks using your company’s own data — no coding required.
+        </p>
+        <button class="download-btn dark">See How It Works</button>
+      </div>
+      <div class="image-block">
+        <img src="./assets/hero_card_auto_summary.png" alt="Summary UI" class="summary-mockup" />
+      </div>
     </div>
   </section>
 
-  <section class="features reveal">
-    <div class="feature">
-      <h3>🔍 Smart Knowledge Hub</h3>
-      <p>Centralized AI search that delivers accurate, instant results from internal knowledge.</p>
-    </div>
-    <div class="feature">
-      <h3>⚙ Workflow Agents</h3>
-      <p>Custom AI agents that handle your daily operational tasks with intelligence.</p>
-    </div>
-    <div class="feature">
-      <h3>🛡 Compliance on Autopilot</h3>
-      <p>Prepare regulatory docs and audit workflows automatically with compliance AI.</p>
+  <!-- SECTION 3: CHOOSE YOUR AGENT -->
+  <section class="agents-section">
+    <h2>Pick Your Agent</h2>
+    <div class="agent-cards">
+      <div class="agent-card">Support Flynkle</div>
+      <div class="agent-card">Compliance Flynkle</div>
+      <div class="agent-card">Growth Flynkle</div>
+      <div class="agent-card">Memory Manager</div>
     </div>
   </section>
 
-  <section class="waitlist" id="waitlist">
-    <h2 class="reveal">Be the First to Experience Flynkle</h2>
-    <form action="https://formspree.io/f/mzblljvq" method="POST" class="reveal">
-      <input type="email" name="email" placeholder="you@company.com" required>
-      <button type="submit">Notify Me</button>
-    </form>
+  <!-- SECTION 4: HOW IT WORKS -->
+  <section class="how-section">
+    <div class="how-content">
+      <h2>How Flynkle Works</h2>
+      <p>Connect your tools. Deploy agents. Automate your workflows — all in one place.</p>
+      <img src="./assets/hero_tablet.png" class="how-img" alt="How it works" />
+    </div>
   </section>
 
-  <footer>
-    <p>© 2025 Flynkle. All rights reserved.</p>
-  </footer>
+  <!-- SECTION 5: TESTIMONIALS -->
+  <section class="testimonial-section">
+    <h2>What Our Early Users Say</h2>
+    <div class="testimonials">
+      <div class="testimonial">
+        <p>“Flynkle’s agent saved hours every week. Magic.”</p>
+        <span>– CTO, TechGrow</span>
+      </div>
+      <div class="testimonial">
+        <p>“Slack integration was buttery smooth.”</p>
+        <span>– Ops Lead, RetailX</span>
+      </div>
+    </div>
+  </section>
 
+  <!-- SECTION 6: CALL TO ACTION -->
+  <section class="cta-section">
+    <h2>Bring Intelligence to Every Corner of Your Business</h2>
+    <p>Deploy your first Flynkle agent and see your operations transform — effortlessly.</p>
+    <button class="primary">Launch Your Agent</button>
+  </section>
+
+  <script src="./js/main.js"></script>
 </body>
 </html>
