@@ -23,3 +23,15 @@ document.addEventListener("DOMContentLoaded", () => {
     observer.observe(section);
   });
 });
+
+function openModal() {
+  document.getElementById('waitlistModal').classList.add('visible');
+}
+
+function closeModal() {
+  document.getElementById('waitlistModal').classList.remove('visible');
+}
+
+document.querySelectorAll('.primary, .download-btn').forEach(btn => {
+  btn.addEventListener('click', openModal);
+});
