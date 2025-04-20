@@ -1,20 +1,48 @@
 v1.0.0
-Date: 2025-04-19
+📅 Date: 2025-04-19
 
-- Initial landing page launch
-- Hero section with mockup & floating cards
-- Agent picker section
-- Testimonials
-- CTA with branded copy
-- Fully responsive layout
-- Hosted on Hostinger at flynkle.com
+Initial landing page launch
+
+Hero section with mockup & floating cards
+
+Agent picker section
+
+Testimonials
+
+CTA with branded copy
+
+Fully responsive layout
+
+Hosted on Hostinger at flynkle.com
 
 v1.1.0
-Date: 2025-04-20
+📅 Date: 2025-04-20
 
-- Added working waitlist modal form (Formspree)
-- ESC key to close modal
-- Replaced broken "How It Works" image
-- Scroll-to-top button with smooth scroll and circular styling
-- SEO meta tags and Open Graph preview support
-- Added favicon for browser tab branding
+Added working waitlist modal form (Formspree)
+
+ESC key to close modal
+
+Replaced broken "How It Works" image
+
+Scroll-to-top button with smooth scroll and circular styling
+
+SEO meta tags and Open Graph preview support
+
+Added favicon for browser tab branding
+
+v1.1.1
+📅 Date: 2025-04-20
+
+Slide-in animation effects for feature section
+
+Touch feedback and focus states for buttons
+
+Polished "Explore Features" button hover style
+
+Footer social links added (LinkedIn, Twitter, Instagram, YouTube placeholders)
+
+Logo click now reloads homepage
+
+Accessibility improvements: aria-* labels, keyboard nav
+
+Final polish: visual balance, spacing, and version tagging

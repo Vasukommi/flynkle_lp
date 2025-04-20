@@ -6,17 +6,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Flynkle – Your Company’s AI Co‑Pilot</title>
 
-  <!-- Favicon -->
   <link rel="icon" href="./assets/favicon.png" type="image/png" />
 
-  <!-- SEO Meta Tags -->
   <meta name="description"
     content="Flynkle is your company’s AI co-pilot — deploy agents, unify knowledge, and automate ops without code." />
   <meta name="keywords"
     content="AI, SaaS, Flynkle, business automation, startup tools, co-pilot, second brain, AI agents" />
   <meta name="author" content="Flynkle" />
 
-  <!-- Open Graph Tags -->
   <meta property="og:title" content="Flynkle – Your Company’s AI Co‑Pilot" />
   <meta property="og:description"
     content="Deploy AI agents. Automate workflows. Unify your company's knowledge with zero code." />
@@ -24,24 +21,24 @@
   <meta property="og:url" content="https://flynkle.com" />
   <meta property="og:type" content="website" />
 
-  <!-- Twitter Card Tags -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Flynkle – Your Company’s AI Co‑Pilot" />
   <meta name="twitter:description"
     content="Flynkle helps startups and SMBs deploy AI agents to unify internal knowledge and automate business ops." />
   <meta name="twitter:image" content="https://flynkle.com/assets/hero_main_ui_mockup.png" />
 
-  <!-- CSS -->
   <link rel="stylesheet" href="./css/style.css?v=1.1.0" />
 </head>
 
 <body>
 
-  <!-- SECTION 1: HERO -->
+  <!-- HERO -->
   <header class="hero">
     <div class="hero-top-bar">
-      <img src="./assets/flynkle_light_with_text.svg" alt="Flynkle Logo" class="logo" />
-      <button class="download-btn">Request Early Access</button>
+      <a href="/" class="logo-wrapper" aria-label="Flynkle Home">
+        <img src="./assets/flynkle_light_with_text.svg" alt="Flynkle Logo" class="logo" />
+      </a>
+      <button class="download-btn" aria-label="Request Early Access to Flynkle">Request Early Access</button>
     </div>
 
     <div class="hero-content">
@@ -63,30 +60,30 @@
       </div>
 
       <div class="hero-buttons">
-        <button class="secondary">Explore Features</button>
-        <button class="primary">Get Started</button>
+        <button class="secondary" aria-label="Explore Flynkle Features">Explore Features</button>
+        <button class="primary" aria-label="Start using Flynkle">Get Started</button>
       </div>
     </div>
   </header>
 
-  <!-- SECTION 2: CUSTOM MODULES -->
+  <!-- CUSTOM MODULES -->
   <section class="custom-section">
     <div class="custom-content">
-      <div class="text-block">
+      <div class="text-block slide-in-left fade-trigger">
         <h2>Specialized AI Agents <span>on Demand</span></h2>
         <p>
           Flynkle lets you deploy role-specific AI agents that automate core business
           tasks using your company’s own data — no coding required.
         </p>
-        <button class="download-btn dark">See How It Works</button>
+        <button class="download-btn dark" aria-label="Learn how Flynkle works">See How It Works</button>
       </div>
-      <div class="image-block">
-        <img src="./assets/hero_card_auto_summary.png" alt="Summary UI" class="summary-mockup" />
+      <div class="image-block slide-in-right fade-trigger">
+        <img src="./assets/hero_card_auto_summary.png" alt="AI Summary UI" class="summary-mockup" />
       </div>
     </div>
   </section>
 
-  <!-- SECTION 3: CHOOSE YOUR AGENT -->
+  <!-- CHOOSE YOUR AGENT -->
   <section class="agents-section">
     <h2>Pick Your Agent</h2>
     <div class="agent-cards">
@@ -97,16 +94,16 @@
     </div>
   </section>
 
-  <!-- SECTION 4: HOW IT WORKS -->
+  <!-- HOW IT WORKS -->
   <section class="how-section">
     <div class="how-content">
       <h2>How Flynkle Works</h2>
       <p>Connect your tools. Deploy agents. Automate your workflows — all in one place.</p>
-      <img src="./assets/hero-tablet.png" class="how-img" alt="How it works" />
+      <img src="./assets/hero-tablet.png" class="how-img" alt="Flynkle Tablet UI" />
     </div>
   </section>
 
-  <!-- SECTION 5: TESTIMONIALS -->
+  <!-- TESTIMONIALS -->
   <section class="testimonial-section">
     <h2>What Our Early Users Say</h2>
     <div class="testimonials">
@@ -121,34 +118,51 @@
     </div>
   </section>
 
-  <!-- SECTION 6: CALL TO ACTION -->
+  <!-- CTA -->
   <section class="cta-section">
     <h2>Bring Intelligence to Every Corner of Your Business</h2>
     <p>Deploy your first Flynkle agent and see your operations transform — effortlessly.</p>
-    <button class="primary">Launch Your Agent</button>
+    <button class="primary" aria-label="Launch your first AI agent with Flynkle">Launch Your Agent</button>
   </section>
 
+  <!-- FOOTER -->
   <footer class="site-footer">
     <div class="footer-content">
       <span>&copy; 2025 Flynkle. All rights reserved.</span>
       <span>Version <strong>v1.1.0</strong></span>
+      <div class="social-links">
+        <a href="https://www.linkedin.com/company/flynkle" target="_blank" aria-label="Flynkle on LinkedIn">
+          <img src="./assets/linkedin.png" alt="LinkedIn" />
+        </a>
+        <a href="https://twitter.com/flynkledotcom" target="_blank" aria-label="Flynkle on Twitter">
+          <img src="./assets/twitter.png" alt="Twitter" />
+        </a>
+        <a href="https://www.instagram.com/flynkledotcom" target="_blank" aria-label="Flynkle on Instagram">
+          <img src="./assets/instagram.png" alt="Instagram" />
+        </a>
+        <a href="https://www.youtube.com/@flynkle" target="_blank" aria-label="Flynkle on YouTube">
+          <img src="./assets/youtube.png" alt="YouTube" />
+        </a>
+      </div>
     </div>
   </footer>
 
+  <!-- MODAL -->
   <div class="modal-overlay" id="waitlistModal">
-    <div class="modal">
-      <h3>Join the Waitlist</h3>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="waitlist-title">
+      <h3 id="waitlist-title">Join the Waitlist</h3>
       <p>Get early access to Flynkle.</p>
       <form action="https://formspree.io/f/xyzerbob" method="POST">
-        <input type="text" name="name" placeholder="Your Name" required />
-        <input type="email" name="email" placeholder="Your Email" required />
-        <button type="submit">Join Waitlist</button>
+        <input type="text" name="name" placeholder="Your Name" aria-label="Your Name" required />
+        <input type="email" name="email" placeholder="Your Email" aria-label="Your Email" required />
+        <button type="submit" aria-label="Submit your details to join waitlist">Join Waitlist</button>
       </form>
-      <span class="close-btn" onclick="closeModal()">&times;</span>
+      <span class="close-btn" onclick="closeModal()" aria-label="Close Modal">&times;</span>
     </div>
   </div>
 
-  <button id="scrollToTop" title="Back to Top">&#8679;</button>
+  <!-- SCROLL BUTTON -->
+  <button id="scrollToTop" title="Back to Top" aria-label="Scroll to top">&#8679;</button>
 
   <script src="./js/main.js?v=1.1.0"></script>
 </body>

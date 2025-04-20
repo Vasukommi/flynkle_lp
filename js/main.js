@@ -1,64 +1,70 @@
-// Smooth scroll
+// Smooth scroll for anchor links
 document.addEventListener("DOMContentLoaded", () => {
   document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-    anchor.addEventListener('click', function (e) {
+    anchor.addEventListener("click", function (e) {
       e.preventDefault();
-      document.querySelector(this.getAttribute('href')).scrollIntoView({
-        behavior: 'smooth'
-      });
-    });
-  });
-
-  // Fade-in animations
-  const observer = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('fade-in');
-        observer.unobserve(entry.target);
+      const target = document.querySelector(this.getAttribute("href"));
+      if (target) {
+        target.scrollIntoView({ behavior: "smooth" });
       }
     });
   });
 
-  document.querySelectorAll('.fade-trigger').forEach(section => {
-    observer.observe(section);
+  // Fade-in animations with IntersectionObserver
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("fade-in");
+        observer.unobserve(entry.target);
+      }
+    });
+  }, {
+    threshold: 0.1
   });
 
-  // Modal open button
-  const modalTriggers = document.querySelectorAll('.primary, .download-btn');
+  document.querySelectorAll(".fade-trigger").forEach(section => {
+    requestAnimationFrame(() => observer.observe(section));
+  });
+
+  // Slide-in animation support
+  document.querySelectorAll('.slide-in-left, .slide-in-right').forEach(el => {
+    observer.observe(el);
+  });
+
+  // Modal trigger buttons
+  const modalTriggers = document.querySelectorAll(".primary, .download-btn");
   modalTriggers.forEach(btn => {
-    btn.addEventListener('click', openModal);
+    btn.addEventListener("click", openModal);
+  });
+
+  // Close modal with Escape key
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape") {
+      closeModal();
+    }
+  });
+
+  // Scroll to Top visibility
+  const scrollBtn = document.getElementById("scrollToTop");
+
+  window.addEventListener("scroll", () => {
+    if (window.scrollY > 200) {
+      scrollBtn.classList.add("visible");
+    } else {
+      scrollBtn.classList.remove("visible");
+    }
+  });
+
+  scrollBtn.addEventListener("click", () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
   });
 });
 
-// Modal logic
+// Modal functions
 function openModal() {
-  document.getElementById('waitlistModal').classList.add('visible');
+  document.getElementById("waitlistModal").classList.add("visible");
 }
 
 function closeModal() {
-  document.getElementById('waitlistModal').classList.remove('visible');
+  document.getElementById("waitlistModal").classList.remove("visible");
 }
-
-document.addEventListener("keydown", function (event) {
-  if (event.key === "Escape") {
-    const modal = document.getElementById("waitlistModal");
-    if (modal.classList.contains("visible")) {
-      closeModal();
-    }
-  }
-});
-
-// Scroll to Top button logic
-const scrollBtn = document.getElementById("scrollToTop");
-
-window.addEventListener("scroll", () => {
-  if (window.scrollY > 200) {
-    scrollBtn.style.display = "block";
-  } else {
-    scrollBtn.style.display = "none";
-  }
-});
-
-scrollBtn.addEventListener("click", () => {
-  window.scrollTo({ top: 0, behavior: "smooth" });
-});
