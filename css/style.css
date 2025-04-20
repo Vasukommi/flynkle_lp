@@ -330,6 +330,22 @@ body {
   transform: translateY(30px);
 }
 
+.site-footer {
+  background-color: #f1f1f1;
+  padding: 1rem 2rem;
+  text-align: center;
+  font-size: 0.85rem;
+  color: #444;
+  border-top: 1px solid #ddd;
+}
+
+.footer-content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  justify-content: center;
+  align-items: center;
+}
 
 /* RESPONSIVE */
 @media (max-width: 768px) {
@@ -418,5 +434,14 @@ body {
   .download-btn {
     font-size: 0.8rem;
     padding: 0.6rem 1.2rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .footer-content {
+    flex-direction: row;
+    justify-content: space-between;
+    max-width: 960px;
+    margin: 0 auto;
   }
 }
