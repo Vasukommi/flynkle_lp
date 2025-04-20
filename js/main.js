@@ -1,5 +1,5 @@
+// Smooth scroll
 document.addEventListener("DOMContentLoaded", () => {
-  // Smooth scroll
   document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     anchor.addEventListener('click', function (e) {
       e.preventDefault();
@@ -22,8 +22,15 @@ document.addEventListener("DOMContentLoaded", () => {
   document.querySelectorAll('.fade-trigger').forEach(section => {
     observer.observe(section);
   });
+
+  // Modal open button
+  const modalTriggers = document.querySelectorAll('.primary, .download-btn');
+  modalTriggers.forEach(btn => {
+    btn.addEventListener('click', openModal);
+  });
 });
 
+// Modal logic
 function openModal() {
   document.getElementById('waitlistModal').classList.add('visible');
 }
@@ -35,7 +42,7 @@ function closeModal() {
 document.addEventListener("keydown", function (event) {
   if (event.key === "Escape") {
     const modal = document.getElementById("waitlistModal");
-    if (modal.classList.contains("show")) {
+    if (modal.classList.contains("visible")) {
       closeModal();
     }
   }
@@ -54,8 +61,4 @@ window.addEventListener("scroll", () => {
 
 scrollBtn.addEventListener("click", () => {
   window.scrollTo({ top: 0, behavior: "smooth" });
-});
-
-document.querySelectorAll('.primary, .download-btn').forEach(btn => {
-  btn.addEventListener('click', openModal);
 });
