@@ -46,3 +46,12 @@ Logo click now reloads homepage
 Accessibility improvements: aria-* labels, keyboard nav
 
 Final polish: visual balance, spacing, and version tagging
+
+v1.1.2
+📅 Date: 2025-04-21
+
+Security hardening: added CSP and security meta tags
+
+External links now use rel="noopener noreferrer"
+
+Waitlist form fields validated (maxlength/pattern)

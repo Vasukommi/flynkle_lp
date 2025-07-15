@@ -11,6 +11,14 @@
 
 ## 🚀 Latest Version
 
+### v1.1.2 – April 21, 2025
+
+- Security hardening: CSP and other security meta tags
+- External links protected with `rel="noopener noreferrer"`
+- Waitlist form fields validated with length limits
+
+---
+
 ### v1.1.1 – April 20, 2025
 
 - Slide-in animation effects for feature section  
@@ -51,13 +59,13 @@
 This is a static project, so versioning is maintained via:
 
 - `.version` file in the root directory  
-- Git tags (e.g., `v1.0.0`, `v1.1.0`, `v1.1.1`)  
+- Git tags (e.g., `v1.0.0`, `v1.1.0`, `v1.1.1`, `v1.1.2`)
 - Patch notes tracked manually in `.version` and commits
 
 ### Creating a New Version
 
 ```bash
 # After committing changes:
-git tag v1.1.1 -m "Release v1.1.1 – Animations, polish, accessibility, social footer"
+git tag v1.1.2 -m "Release v1.1.2 – security improvements"
 git push origin main
-git push origin v1.1.1
+git push origin v1.1.2
