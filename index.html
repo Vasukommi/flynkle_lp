@@ -27,7 +27,12 @@
     content="Flynkle helps startups and SMBs deploy AI agents to unify internal knowledge and automate business ops." />
   <meta name="twitter:image" content="https://flynkle.com/assets/hero_main_ui_mockup.png" />
 
-  <link rel="stylesheet" href="./css/style.css?v=1.1.1" />
+  <meta http-equiv="X-Content-Type-Options" content="nosniff" />
+  <meta http-equiv="X-Frame-Options" content="DENY" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' https://flynkle.com; form-action https://formspree.io; connect-src https://formspree.io" />
+  <meta name="referrer" content="no-referrer" />
+
+  <link rel="stylesheet" href="./css/style.css?v=1.1.2" />
 </head>
 
 <body>
@@ -129,18 +134,18 @@
   <footer class="site-footer">
     <div class="footer-content">
       <span>&copy; 2025 Flynkle. All rights reserved.</span>
-      <span>Version <strong>v1.1.1</strong></span>
+      <span>Version <strong>v1.1.2</strong></span>
       <div class="social-links">
-        <a href="https://www.linkedin.com/company/flynkle" target="_blank" aria-label="Flynkle on LinkedIn">
+        <a href="https://www.linkedin.com/company/flynkle" target="_blank" rel="noopener noreferrer" aria-label="Flynkle on LinkedIn">
           <img src="./assets/linkedin.png" alt="LinkedIn" />
         </a>
-        <a href="https://twitter.com/flynkledotcom" target="_blank" aria-label="Flynkle on Twitter">
+        <a href="https://twitter.com/flynkledotcom" target="_blank" rel="noopener noreferrer" aria-label="Flynkle on Twitter">
           <img src="./assets/twitter.png" alt="Twitter" />
         </a>
-        <a href="https://www.instagram.com/flynkledotcom" target="_blank" aria-label="Flynkle on Instagram">
+        <a href="https://www.instagram.com/flynkledotcom" target="_blank" rel="noopener noreferrer" aria-label="Flynkle on Instagram">
           <img src="./assets/instagram.png" alt="Instagram" />
         </a>
-        <a href="https://www.youtube.com/@flynkle" target="_blank" aria-label="Flynkle on YouTube">
+        <a href="https://www.youtube.com/@flynkle" target="_blank" rel="noopener noreferrer" aria-label="Flynkle on YouTube">
           <img src="./assets/youtube.png" alt="YouTube" />
         </a>
       </div>
@@ -152,9 +157,9 @@
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="waitlist-title">
       <h3 id="waitlist-title">Join the Waitlist</h3>
       <p>Get early access to Flynkle.</p>
-      <form action="https://formspree.io/f/xyzerbob" method="POST">
-        <input type="text" name="name" placeholder="Your Name" aria-label="Your Name" required />
-        <input type="email" name="email" placeholder="Your Email" aria-label="Your Email" required />
+        <form action="https://formspree.io/f/xyzerbob" method="POST">
+          <input type="text" name="name" placeholder="Your Name" aria-label="Your Name" required maxlength="50" pattern="[A-Za-z\s'-]{1,50}" autocomplete="name" />
+          <input type="email" name="email" placeholder="Your Email" aria-label="Your Email" required maxlength="100" autocomplete="email" />
         <button type="submit" aria-label="Submit your details to join waitlist">Join Waitlist</button>
       </form>
       <span class="close-btn" onclick="closeModal()" aria-label="Close Modal">&times;</span>
@@ -164,7 +169,7 @@
   <!-- SCROLL BUTTON -->
   <button id="scrollToTop" title="Back to Top" aria-label="Scroll to top">&#8679;</button>
 
-  <script src="./js/main.js?v=1.1.1"></script>
+  <script src="./js/main.js?v=1.1.2"></script>
 </body>
 
 </html>
