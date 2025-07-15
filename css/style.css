@@ -226,6 +226,54 @@ body {
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
 }
 
+/* INFO SECTIONS */
+.info-section {
+  background: #fff;
+  padding: 4rem 2rem;
+  text-align: center;
+}
+
+.info-section h2 {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+}
+
+.info-section .tagline {
+  color: #4c68ff;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.info-section ul {
+  list-style: none;
+  padding: 0;
+  margin: 1rem auto 0;
+  max-width: 600px;
+  text-align: left;
+}
+
+.info-section ol {
+  margin: 1rem auto;
+  max-width: 600px;
+  padding-left: 1.2rem;
+  text-align: left;
+}
+
+.info-section li {
+  margin-bottom: 0.5rem;
+}
+
+.agent-list {
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0 1.5rem;
+  text-align: left;
+}
+
+.agent-list li {
+  margin-bottom: 0.5rem;
+}
+
 /* AGENTS SECTION */
 .agents-section {
   background: #f0f3ff;
