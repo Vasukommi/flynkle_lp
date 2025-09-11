@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+
+# Point crawlers to the XML sitemap
+Sitemap: https://flynkle.com/sitemap.xml
+
