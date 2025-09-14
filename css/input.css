@@ -1,0 +1,9 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Local tweaks that were inline before */
+@media (prefers-reduced-motion: reduce) {
+  .animate-feed { animation: none !important; }
+}
+
