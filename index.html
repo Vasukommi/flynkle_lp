@@ -14,8 +14,8 @@
     <meta name="googlebot" content="index,follow" />
     <meta property="og:site_name" content="Flynkle" />
     <meta property="og:locale" content="en_US" />
-    <meta name="color-scheme" content="dark light" />
-    <meta name="theme-color" content="#0f172a" />
+    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#ffffff" />
     <meta property="og:title" content="Flynkle — Research Deserves Better" />
     <meta
       property="og:description"
@@ -33,22 +33,19 @@
     <meta name="twitter:image" content="https://flynkle.com/og-image.jpg" />
     <style>
       :root {
-        color-scheme: dark light;
-        --space-xl: clamp(2.5rem, 8vw, 5rem);
-        --space-lg: clamp(2.25rem, 6vw, 4rem);
+        color-scheme: light;
+        --space-xl: clamp(2.75rem, 8vw, 5rem);
+        --space-lg: clamp(2rem, 6vw, 3.5rem);
         --space-md: clamp(1.5rem, 4vw, 2.5rem);
         --space-sm: clamp(1rem, 3vw, 1.5rem);
         --space-xs: 0.75rem;
         --space-xxs: 0.5rem;
-        --radius-lg: 32px;
-        --radius-md: 24px;
-        --radius-sm: 16px;
-        --brand-sky: #38bdf8;
-        --brand-violet: #a855f7;
-        --brand-ink: #0f172a;
-        --brand-midnight: #020817;
-        --brand-soft: rgba(255, 255, 255, 0.08);
-        --brand-glass: rgba(15, 23, 42, 0.55);
+        --brand-primary: #0070a2;
+        --text-primary: #15212c;
+        --text-secondary: #4a5d6e;
+        --surface-base: #ffffff;
+        --surface-subtle: #f3f7fb;
+        --border-subtle: #d6e0e8;
         font-family: "Inter", "Segoe UI", "Helvetica Neue", system-ui, -apple-system, sans-serif;
       }
 
@@ -59,22 +56,25 @@
       body {
         margin: 0;
         min-height: 100vh;
-        background: radial-gradient(120% 120% at 100% 0%, rgba(56, 189, 248, 0.22), transparent 55%),
-          radial-gradient(95% 80% at 0% 10%, rgba(168, 85, 247, 0.18), transparent 60%),
-          linear-gradient(180deg, #020817 0%, #0f172a 55%, #0b1220 100%);
-        color: #e2e8f0;
-        overflow-x: hidden;
+        background: #e7edf3;
+        color: var(--text-primary);
+        font-family: "Inter", "Segoe UI", "Helvetica Neue", system-ui, -apple-system, sans-serif;
+        line-height: 1.6;
         -webkit-font-smoothing: antialiased;
       }
 
       a {
-        color: inherit;
+        color: var(--brand-primary);
         text-decoration: none;
       }
 
       a:hover,
       a:focus {
-        text-decoration: none;
+        text-decoration: underline;
+      }
+
+      .inline-link {
+        font-weight: 600;
       }
 
       .skip-link {
@@ -82,13 +82,12 @@
         top: 16px;
         left: 16px;
         padding: 0.65rem 1rem;
-        background: #0f172a;
+        background: var(--brand-primary);
         color: #fff;
-        border-radius: 999px;
-        transform: translateY(-120%);
+        border-radius: 6px;
+        transform: translateY(-140%);
         transition: transform 200ms ease;
         z-index: 999;
-        box-shadow: 0 18px 40px rgba(15, 23, 42, 0.35);
       }
 
       .skip-link:focus {
@@ -96,69 +95,79 @@
       }
 
       .page {
-        position: relative;
-        isolation: isolate;
-      }
-
-      .page::before {
-        content: "";
-        position: absolute;
-        inset: 0;
-        pointer-events: none;
-        background: linear-gradient(140deg, rgba(56, 189, 248, 0.15) 0%, transparent 35%, transparent 70%, rgba(168, 85, 247, 0.12) 100%);
-        mask-image: radial-gradient(circle at 50% 20%, rgba(0, 0, 0, 0.95), transparent 65%);
-        z-index: -1;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        background: var(--surface-base);
       }
 
       header {
+        background: var(--surface-base);
+        border-bottom: 1px solid var(--border-subtle);
+      }
+
+      .header-inner {
         max-width: 1120px;
         margin: 0 auto;
-        padding: var(--space-lg) var(--space-sm) var(--space-md);
+        padding: 1.25rem 1.5rem;
         display: flex;
         align-items: center;
         justify-content: space-between;
-        gap: var(--space-sm);
+        gap: var(--space-xs);
       }
 
       .logo-mark {
-        font-size: 1.15rem;
-        letter-spacing: -0.02em;
+        font-size: 1.1rem;
+        letter-spacing: -0.01em;
         font-weight: 600;
+        color: var(--text-primary);
       }
 
       .btn {
         display: inline-flex;
         align-items: center;
+        justify-content: center;
         gap: 0.4rem;
-        padding: 0.75rem 1.6rem;
-        border-radius: 999px;
+        padding: 0.75rem 1.4rem;
+        border-radius: 8px;
         font-weight: 600;
         font-size: 0.95rem;
         line-height: 1;
-        border: none;
+        border: 1px solid transparent;
         cursor: pointer;
-        transition: transform 200ms ease, box-shadow 200ms ease, background 200ms ease;
-        box-shadow: 0 18px 40px rgba(56, 189, 248, 0.35);
+        background: var(--brand-primary);
+        color: #fff;
+        transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
       }
 
       .btn:focus-visible {
-        outline: 2px solid rgba(56, 189, 248, 0.65);
-        outline-offset: 3px;
+        outline: 3px solid rgba(0, 112, 162, 0.25);
+        outline-offset: 2px;
+      }
+
+      .btn:hover {
+        background: #005f88;
       }
 
       .btn-secondary {
-        background: linear-gradient(90deg, rgba(56, 189, 248, 0.9), rgba(168, 85, 247, 0.9));
-        color: #0f172a;
+        background: transparent;
+        color: var(--brand-primary);
+        border-color: var(--brand-primary);
       }
 
       .btn-secondary:hover {
-        transform: translateY(-2px);
+        background: rgba(0, 112, 162, 0.08);
+        color: #005f88;
+      }
+
+      main {
+        flex: 1;
       }
 
       .hero {
         max-width: 1120px;
         margin: 0 auto;
-        padding: 0 var(--space-sm) var(--space-xl);
+        padding: var(--space-xl) 1.5rem var(--space-lg);
         display: grid;
         grid-template-columns: minmax(0, 1fr);
         gap: var(--space-lg);
@@ -173,30 +182,22 @@
       .hero-pill {
         display: inline-flex;
         align-items: center;
-        gap: 0.55rem;
         border-radius: 999px;
-        padding: 0.65rem 1.2rem;
-        border: 1px solid rgba(255, 255, 255, 0.2);
-        background: rgba(255, 255, 255, 0.05);
-        color: rgba(226, 232, 240, 0.85);
-        font-size: 0.9rem;
-        font-weight: 500;
+        padding: 0.45rem 0.85rem;
+        font-size: 0.85rem;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        background: var(--surface-subtle);
+        color: var(--text-secondary);
+        border: 1px solid var(--border-subtle);
         width: fit-content;
       }
 
-      .hero-pill::before {
-        content: "";
-        width: 10px;
-        height: 10px;
-        border-radius: 50%;
-        background: var(--brand-sky);
-        box-shadow: 0 0 14px rgba(56, 189, 248, 0.75);
-      }
-
       h1 {
-        font-size: clamp(2.75rem, 6vw, 4.75rem);
-        line-height: 1.05;
-        letter-spacing: -0.02em;
+        font-size: clamp(2.5rem, 6vw, 3.75rem);
+        line-height: 1.1;
+        letter-spacing: -0.01em;
         margin: 0;
       }
 
@@ -207,7 +208,7 @@
       .lead {
         font-size: 1.1rem;
         line-height: 1.7;
-        color: rgba(226, 232, 240, 0.86);
+        color: var(--text-secondary);
         max-width: 720px;
       }
 
@@ -218,20 +219,9 @@
         align-items: center;
       }
 
-      .btn-primary {
-        background: #fff;
-        color: #0f172a;
-        box-shadow: 0 18px 35px rgba(15, 23, 42, 0.35);
-      }
-
-      .btn-primary:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 28px 45px rgba(15, 23, 42, 0.4);
-      }
-
       .cta-helper {
-        font-size: 0.9rem;
-        color: rgba(226, 232, 240, 0.7);
+        font-size: 0.95rem;
+        color: var(--text-secondary);
       }
 
       .insight-cards {
@@ -241,113 +231,75 @@
       }
 
       .metric-card {
-        position: relative;
-        border-radius: var(--radius-md);
+        border-radius: 12px;
         padding: var(--space-sm);
-        background: rgba(255, 255, 255, 0.05);
-        border: 1px solid rgba(255, 255, 255, 0.1);
-        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+        background: var(--surface-subtle);
+        border: 1px solid var(--border-subtle);
       }
 
       .metric-value {
-        font-size: 2.4rem;
+        font-size: 2.25rem;
         font-weight: 600;
         letter-spacing: -0.01em;
+        color: var(--brand-primary);
       }
 
       .metric-description {
         margin-top: var(--space-xxs);
         font-size: 0.95rem;
         line-height: 1.6;
-        color: rgba(226, 232, 240, 0.78);
+        color: var(--text-secondary);
       }
 
       .listening-card {
-        border-radius: var(--radius-lg);
+        border-radius: 16px;
         padding: var(--space-lg);
-        background: rgba(15, 23, 42, 0.6);
-        border: 1px solid rgba(148, 163, 184, 0.25);
-        box-shadow: 0 32px 60px rgba(8, 47, 73, 0.45);
-        position: relative;
-        overflow: hidden;
-      }
-
-      .listening-card::before,
-      .listening-card::after {
-        content: "";
-        position: absolute;
-        width: 220px;
-        height: 220px;
-        border-radius: 50%;
-        filter: blur(80px);
-        opacity: 0.6;
-      }
-
-      .listening-card::before {
-        background: rgba(56, 189, 248, 0.55);
-        top: -60px;
-        left: -60px;
-      }
-
-      .listening-card::after {
-        background: rgba(168, 85, 247, 0.5);
-        bottom: -80px;
-        right: -80px;
-      }
-
-      .listening-card > * {
-        position: relative;
-        z-index: 1;
+        background: var(--surface-subtle);
+        border: 1px solid var(--border-subtle);
       }
 
       .listening-label {
         text-transform: uppercase;
-        letter-spacing: 0.35em;
+        letter-spacing: 0.2em;
         font-size: 0.75rem;
-        color: rgba(226, 232, 240, 0.8);
+        color: var(--text-secondary);
         font-weight: 600;
       }
 
       .listening-card h2 {
-        font-size: 1.75rem;
+        font-size: 1.8rem;
         margin: var(--space-xs) 0;
       }
 
-      .listening-card p {
-        color: rgba(226, 232, 240, 0.78);
-        font-size: 1rem;
+      .listening-card p,
+      .listening-card li {
+        color: var(--text-secondary);
+        font-size: 0.98rem;
         line-height: 1.7;
       }
 
       .listening-card ul {
         margin: var(--space-sm) 0 0;
-        padding-left: 0;
-        list-style: none;
+        padding-left: 1.2rem;
         display: grid;
-        gap: var(--space-xs);
+        gap: var(--space-xxs);
       }
 
-      .listening-card li {
-        display: flex;
-        gap: 0.75rem;
-        font-size: 0.95rem;
-        color: rgba(226, 232, 240, 0.9);
+      .listening-card li::marker {
+        color: var(--brand-primary);
       }
 
-      .listening-card li::before {
-        content: "";
-        flex: 0 0 8px;
-        height: 8px;
-        border-radius: 50%;
-        margin-top: 0.45rem;
-        background: rgba(56, 189, 248, 0.9);
-        box-shadow: 0 0 12px rgba(56, 189, 248, 0.9);
+      .section-light,
+      .section-dark {
+        padding: var(--space-xl) 1.5rem;
       }
 
       .section-light {
-        background: #f8fafc;
-        color: #0f172a;
-        padding: var(--space-xl) var(--space-sm);
+        background: var(--surface-base);
+      }
+
+      .section-dark {
+        background: var(--surface-subtle);
       }
 
       .section-light .section-inner,
@@ -364,16 +316,15 @@
 
       .section-heading p {
         margin-top: var(--space-xs);
-        color: rgba(15, 23, 42, 0.65);
+        color: var(--text-secondary);
         font-size: 1rem;
-        line-height: 1.8;
       }
 
       .tagline {
         font-size: 0.85rem;
         text-transform: uppercase;
         letter-spacing: 0.3em;
-        color: #0284c7;
+        color: var(--brand-primary);
         font-weight: 700;
       }
 
@@ -384,34 +335,21 @@
       }
 
       .challenge-card {
-        background: #fff;
-        border-radius: var(--radius-md);
+        background: var(--surface-subtle);
+        border-radius: 12px;
         padding: var(--space-md);
-        border: 1px solid rgba(15, 23, 42, 0.08);
-        box-shadow: 0 30px 60px rgba(15, 23, 42, 0.08);
-        transition: transform 200ms ease, box-shadow 200ms ease;
-      }
-
-      .challenge-card:hover {
-        transform: translateY(-6px);
-        box-shadow: 0 40px 80px rgba(15, 23, 42, 0.12);
+        border: 1px solid var(--border-subtle);
       }
 
       .challenge-card h3 {
-        font-size: 1.25rem;
+        font-size: 1.2rem;
         margin-bottom: var(--space-xs);
-        color: #0f172a;
       }
 
       .challenge-card p {
-        color: rgba(15, 23, 42, 0.7);
+        color: var(--text-secondary);
         line-height: 1.7;
         font-size: 0.98rem;
-      }
-
-      .section-dark {
-        background: rgba(15, 23, 42, 0.65);
-        padding: var(--space-xl) var(--space-sm);
       }
 
       .vision-grid {
@@ -422,11 +360,10 @@
       }
 
       .vision-card {
-        background: rgba(15, 23, 42, 0.55);
-        border: 1px solid rgba(148, 163, 184, 0.25);
-        border-radius: var(--radius-md);
+        background: var(--surface-base);
+        border: 1px solid var(--border-subtle);
+        border-radius: 12px;
         padding: var(--space-md);
-        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
       }
 
       .vision-card h3 {
@@ -435,88 +372,66 @@
       }
 
       .vision-card p {
-        color: rgba(226, 232, 240, 0.75);
-        line-height: 1.7;
+        color: var(--text-secondary);
+        line-height: 1.6;
         font-size: 0.95rem;
       }
 
       .feedback-section {
-        background: #fff;
-        color: #0f172a;
-        padding: var(--space-xl) var(--space-sm) var(--space-lg);
+        background: #dfe9f0;
+        padding: var(--space-xl) 1.5rem;
       }
 
       .feedback-inner {
-        max-width: 900px;
+        max-width: 880px;
         margin: 0 auto;
-        position: relative;
-        border-radius: var(--radius-lg);
+        background: var(--surface-base);
+        border: 1px solid var(--border-subtle);
+        border-radius: 16px;
         padding: var(--space-lg);
-        background: linear-gradient(135deg, rgba(236, 254, 255, 0.9), rgba(240, 249, 255, 0.95));
-        border: 1px solid rgba(14, 165, 233, 0.25);
-        box-shadow: 0 30px 70px rgba(2, 132, 199, 0.18);
-        overflow: hidden;
       }
 
-      .feedback-inner::after {
-        content: "";
-        position: absolute;
-        width: 320px;
-        height: 320px;
-        background: radial-gradient(circle, rgba(56, 189, 248, 0.25), transparent 65%);
-        bottom: -120px;
-        right: -80px;
+      .feedback-inner > * + * {
+        margin-top: var(--space-md);
       }
 
       .feedback-inner h2 {
-        font-size: clamp(2rem, 4vw, 3rem);
-        margin: var(--space-xs) 0;
+        font-size: 2rem;
+        margin: 0;
+      }
+
+      .feedback-inner p {
+        color: var(--text-secondary);
+        line-height: 1.7;
+        font-size: 1rem;
       }
 
       .prompt-grid {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
         gap: var(--space-sm);
-        margin: var(--space-md) 0;
       }
 
       .prompt-card {
-        background: rgba(255, 255, 255, 0.85);
-        border: 1px solid rgba(14, 165, 233, 0.25);
-        border-radius: var(--radius-sm);
-        padding: var(--space-sm);
-        box-shadow: 0 18px 36px rgba(15, 23, 42, 0.08);
+        border-radius: 12px;
+        padding: var(--space-md);
+        background: var(--surface-subtle);
+        border: 1px solid var(--border-subtle);
       }
 
       .prompt-card h3 {
-        font-size: 1.05rem;
+        font-size: 1.1rem;
         margin-bottom: var(--space-xxs);
-        color: #0f172a;
       }
 
       .prompt-card p {
-        color: rgba(15, 23, 42, 0.72);
-        line-height: 1.7;
         font-size: 0.95rem;
-      }
-
-      .feedback-actions {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        gap: var(--space-xs);
-        margin-top: var(--space-sm);
+        color: var(--text-secondary);
       }
 
       .feedback-form {
-        margin-top: var(--space-md);
         display: grid;
-        gap: var(--space-sm);
-        padding: var(--space-md);
-        border-radius: var(--radius-md);
-        background: rgba(255, 255, 255, 0.92);
-        border: 1px solid rgba(14, 116, 144, 0.2);
-        box-shadow: 0 26px 60px rgba(14, 165, 233, 0.18);
+        gap: var(--space-md);
       }
 
       .feedback-form .form-grid {
@@ -538,26 +453,25 @@
       .feedback-form label {
         font-weight: 600;
         font-size: 0.95rem;
-        color: rgba(15, 23, 42, 0.9);
+        color: var(--text-primary);
       }
 
       .feedback-form input,
       .feedback-form textarea {
         font: inherit;
         padding: 0.85rem 1rem;
-        border-radius: var(--radius-sm);
-        border: 1px solid rgba(14, 165, 233, 0.3);
-        background: #fff;
-        color: #0f172a;
-        box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.08);
+        border-radius: 8px;
+        border: 1px solid var(--border-subtle);
+        background: var(--surface-base);
+        color: var(--text-primary);
         transition: border-color 0.2s ease, box-shadow 0.2s ease;
       }
 
       .feedback-form input:focus,
       .feedback-form textarea:focus {
         outline: none;
-        border-color: rgba(2, 132, 199, 0.8);
-        box-shadow: 0 0 0 3px rgba(125, 211, 252, 0.4);
+        border-color: rgba(0, 112, 162, 0.65);
+        box-shadow: 0 0 0 3px rgba(0, 112, 162, 0.15);
       }
 
       .feedback-form textarea {
@@ -567,7 +481,7 @@
 
       .feedback-form .form-helper {
         font-size: 0.85rem;
-        color: rgba(15, 23, 42, 0.7);
+        color: var(--text-secondary);
         line-height: 1.6;
       }
 
@@ -576,21 +490,15 @@
       }
 
       .btn-dark {
-        background: #0f172a;
-        color: #e2e8f0;
-        box-shadow: 0 22px 42px rgba(15, 23, 42, 0.35);
-      }
-
-      .btn-dark:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 30px 55px rgba(15, 23, 42, 0.4);
+        background: var(--brand-primary);
       }
 
       footer {
-        border-top: 1px solid rgba(148, 163, 184, 0.2);
-        padding: var(--space-md) var(--space-sm) var(--space-lg);
+        background: var(--surface-base);
+        border-top: 1px solid var(--border-subtle);
+        padding: var(--space-md) 1.5rem var(--space-lg);
         font-size: 0.9rem;
-        color: rgba(226, 232, 240, 0.6);
+        color: var(--text-secondary);
       }
 
       .footer-inner {
@@ -609,18 +517,14 @@
       }
 
       .footer-links a {
-        color: rgba(226, 232, 240, 0.75);
-        transition: color 150ms ease;
-      }
-
-      .footer-links a:hover {
-        color: #fff;
+        color: var(--brand-primary);
+        font-weight: 500;
       }
 
       @media (min-width: 960px) {
         .hero {
           grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.9fr);
-          align-items: center;
+          align-items: start;
         }
 
         .footer-inner {
@@ -632,9 +536,10 @@
       }
 
       @media (max-width: 720px) {
-        header {
+        .header-inner {
           flex-direction: column;
           align-items: flex-start;
+          gap: var(--space-xxs);
         }
 
         .listening-card {
@@ -643,7 +548,6 @@
 
         .btn {
           width: 100%;
-          justify-content: center;
         }
 
         .cta-helper {
@@ -661,11 +565,13 @@
 
     <div class="page">
       <header>
-        <span class="logo-mark">Flynkle</span>
-        <a class="btn btn-secondary" href="#feedback-form">
-          Share Your Feedback
-          <span aria-hidden="true">→</span>
-        </a>
+        <div class="header-inner">
+          <span class="logo-mark">Flynkle</span>
+          <a class="btn btn-secondary" href="#feedback-form">
+            Share Your Feedback
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
       </header>
 
       <main id="main">
@@ -734,9 +640,9 @@
         <section class="section-dark" id="vision">
           <div class="section-inner">
             <div class="section-heading">
-              <p class="tagline" style="color: rgba(125, 211, 252, 0.85);">Our Vision for Flynkle</p>
+              <p class="tagline">Our Vision for Flynkle</p>
               <h2>We don’t have all the answers yet—but we want to spark a conversation.</h2>
-              <p style="color: rgba(226, 232, 240, 0.75);">
+              <p>
                 Flynkle aims to become a Research Social Discovery Platform that makes knowledge more discoverable, connects people beyond silos for collaboration, and creates fairer, richer ways to measure impact.
               </p>
             </div>
@@ -763,7 +669,7 @@
 
         <section class="feedback-section" id="feedback">
           <div class="feedback-inner">
-            <p class="tagline" style="color: #0284c7;">Invitation to collaborate</p>
+            <p class="tagline">Invitation to collaborate</p>
             <h2>This is the beginning. We want to hear from you.</h2>
             <p>
               We’re gathering feedback, ideas, and challenges from the research community. Share what excites you, what frustrates you, and what you wish Flynkle could become.
@@ -836,13 +742,9 @@
               </p>
             </form>
             <div class="feedback-actions">
-              <p style="color: rgba(15, 23, 42, 0.7);">
+              <p>
                 Prefer email? Reach us at
-                <a
-                  href="mailto:hello@flynkle.com"
-                  style="font-weight: 600; text-decoration: underline; color: #0f172a;"
-                  >hello@flynkle.com</a
-                >.
+                <a class="inline-link" href="mailto:hello@flynkle.com">hello@flynkle.com</a>.
               </p>
             </div>
           </div>
