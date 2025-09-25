@@ -508,6 +508,73 @@
         margin-top: var(--space-sm);
       }
 
+      .feedback-form {
+        margin-top: var(--space-md);
+        display: grid;
+        gap: var(--space-sm);
+        padding: var(--space-md);
+        border-radius: var(--radius-md);
+        background: rgba(255, 255, 255, 0.92);
+        border: 1px solid rgba(14, 116, 144, 0.2);
+        box-shadow: 0 26px 60px rgba(14, 165, 233, 0.18);
+      }
+
+      .feedback-form .form-grid {
+        display: grid;
+        gap: var(--space-sm);
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      }
+
+      .feedback-form .form-field {
+        display: flex;
+        flex-direction: column;
+        gap: 0.4rem;
+      }
+
+      .feedback-form .form-field.full-width {
+        grid-column: 1 / -1;
+      }
+
+      .feedback-form label {
+        font-weight: 600;
+        font-size: 0.95rem;
+        color: rgba(15, 23, 42, 0.9);
+      }
+
+      .feedback-form input,
+      .feedback-form textarea {
+        font: inherit;
+        padding: 0.85rem 1rem;
+        border-radius: var(--radius-sm);
+        border: 1px solid rgba(14, 165, 233, 0.3);
+        background: #fff;
+        color: #0f172a;
+        box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.08);
+        transition: border-color 0.2s ease, box-shadow 0.2s ease;
+      }
+
+      .feedback-form input:focus,
+      .feedback-form textarea:focus {
+        outline: none;
+        border-color: rgba(2, 132, 199, 0.8);
+        box-shadow: 0 0 0 3px rgba(125, 211, 252, 0.4);
+      }
+
+      .feedback-form textarea {
+        min-height: 160px;
+        resize: vertical;
+      }
+
+      .feedback-form .form-helper {
+        font-size: 0.85rem;
+        color: rgba(15, 23, 42, 0.7);
+        line-height: 1.6;
+      }
+
+      .feedback-form button {
+        justify-self: start;
+      }
+
       .btn-dark {
         background: #0f172a;
         color: #e2e8f0;
@@ -595,7 +662,7 @@
     <div class="page">
       <header>
         <span class="logo-mark">Flynkle</span>
-        <a class="btn btn-secondary" href="#feedback">
+        <a class="btn btn-secondary" href="#feedback-form">
           Share Your Feedback
           <span aria-hidden="true">→</span>
         </a>
@@ -610,7 +677,7 @@
               At Flynkle, we’re exploring how to solve the global <strong>Research Discoverability Crisis</strong>—where over 90% of valuable work gets buried in unread PDFs. We believe knowledge should be accessible, connected, and impactful.
             </p>
             <div class="cta-row">
-              <a class="btn btn-primary" href="#feedback">👉 Share Your Feedback</a>
+              <a class="btn btn-primary" href="#feedback-form">👉 Share Your Feedback</a>
               <p class="cta-helper">Your perspective can help shape the future of research discovery.</p>
             </div>
             <div class="insight-cards">
@@ -715,10 +782,67 @@
                 <p>Paint a picture of the ideal research social discovery platform—and we’ll explore how to make it real.</p>
               </article>
             </div>
+            <form
+              id="feedback-form"
+              class="feedback-form"
+              action="https://formspree.io/f/xyzerbob"
+              method="POST"
+            >
+              <div class="form-grid">
+                <div class="form-field">
+                  <label for="feedback-name">Name (optional)</label>
+                  <input
+                    type="text"
+                    id="feedback-name"
+                    name="name"
+                    autocomplete="name"
+                    placeholder="Your name"
+                  />
+                </div>
+                <div class="form-field">
+                  <label for="feedback-email">Email (optional)</label>
+                  <input
+                    type="email"
+                    id="feedback-email"
+                    name="email"
+                    autocomplete="email"
+                    placeholder="you@example.com"
+                  />
+                </div>
+                <div class="form-field full-width">
+                  <label for="feedback-role">How are you connected to research? (optional)</label>
+                  <input
+                    type="text"
+                    id="feedback-role"
+                    name="role"
+                    placeholder="Researcher, librarian, policymaker, funder, etc."
+                  />
+                </div>
+                <div class="form-field full-width">
+                  <label for="feedback-message">What should we know?</label>
+                  <textarea
+                    id="feedback-message"
+                    name="message"
+                    required
+                    placeholder="Share your feedback, ideas, and challenges..."
+                  ></textarea>
+                </div>
+              </div>
+              <input type="hidden" name="form_name" value="landing_feedback" />
+              <input type="hidden" name="_subject" value="New feedback for Flynkle" />
+              <button class="btn btn-dark" type="submit">Send Feedback to Flynkle</button>
+              <p class="form-helper">
+                This form is powered by Formspree. We’ll read every submission and follow up when it’s helpful.
+              </p>
+            </form>
             <div class="feedback-actions">
-              <a class="btn btn-dark" href="https://flynkle.com/feedback" target="_blank" rel="noopener">[ Share Your Suggestions ]</a>
               <p style="color: rgba(15, 23, 42, 0.7);">
-                Prefer email? Reach us at <a href="mailto:hello@flynkle.com" style="font-weight: 600; text-decoration: underline; color: #0f172a;">hello@flynkle.com</a>.
+                Prefer email? Reach us at
+                <a
+                  href="mailto:hello@flynkle.com"
+                  style="font-weight: 600; text-decoration: underline; color: #0f172a;"
+                  >hello@flynkle.com</a
+                >.
               </p>
             </div>
           </div>
